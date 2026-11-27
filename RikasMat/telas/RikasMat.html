@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RikasMat</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #5442D6;
+            --primary-dark: #4332C2;
+            --primary-soft: #EEF0FF;
+            --bg-light: #F2F3F7;
+            --bg-page: #F4F5F9;
+            --text-main: #111827;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .rikas-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            user-select: none;
+        }
+
+        .pyramid-icon {
+            position: relative;
+            width: 34px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .pyramid-icon .tri-main {
+            width: 0;
+            height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-bottom: 24px solid #5452F6;
+        }
+
+        .pyramid-icon .tri-sub {
+            position: absolute;
+            right: 0;
+            bottom: 2px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 17px solid #8C9EFF;
+        }
+
+        .rikas-logo.white .tri-main {
+            border-bottom-color: #FFFFFF;
+        }
+
+        .rikas-logo.white .tri-sub {
+            border-bottom-color: rgba(255, 255, 255, 0.65);
+        }
+
+        .logo-rikas {
+            font-weight: 600;
+            color: #111827;
+            font-size: 1.4rem;
+        }
+
+        .logo-mat {
+            font-weight: 700;
+            color: #3B82F6;
+            font-size: 1.4rem;
+        }
+
+        .rikas-logo.white .logo-rikas,
+        .rikas-logo.white .logo-mat {
+            color: #FFFFFF;
+        }
+
+        .rikas-logo.large .logo-rikas,
+        .rikas-logo.large .logo-mat {
+            font-size: 2.1rem;
+        }
+
+        .center-screen {
+            min-height: 100vh;
+            background-color: var(--bg-light);
+            color: #111827;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            padding: 24px;
+        }
+
+        .splash-title {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #111827;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-purple {
+            background-color: var(--primary) !important;
+        }
+
+        .collapse-purple-panel {
+            background-color: #4332C2;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-collapse-link {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: transparent;
+            border: none;
+        }
+
+        .nav-collapse-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #FFFFFF;
+        }
+
+        .split-layout {
+            min-height: calc(100vh - 56px);
+            display: flex;
+            background: #FFFFFF;
+        }
+
+        .split-banner {
+            width: 46%;
+            background: linear-gradient(155deg, #5442D6 0%, #3728A8 100%);
+            color: #FFFFFF;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .carousel-showcase {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .carousel-slide-box {
+            padding: 44px 36px;
+            min-height: 240px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .split-content {
+            flex: 1;
+            background: var(--bg-page);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 20px;
+        }
+
+        .auth-web-card {
+            width: 100%;
+            max-width: 500px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: 0 6px 24px rgba(17, 24, 39, 0.04);
+        }
+
+        .web-input-box {
+            background: #F9FAFB;
+            border: 1.5px solid #E5E7EB;
+            border-radius: 10px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+        }
+
+        .web-input-box:focus-within {
+            background: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        .web-input-box.is-invalid {
+            border-color: #EF4444;
+            background: #FEF2F2;
+        }
+
+        .web-input-box input {
+            border: none;
+            outline: none;
+            background: transparent;
+            width: 100%;
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
+        .btn-primary-web {
+            background: var(--primary);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary-web:hover {
+            background: var(--primary-dark);
+            color: #FFFFFF;
+        }
+
+        .btn-neutral-action {
+            background: #FFFFFF;
+            color: #111827;
+            border: 1px solid #D1D5DB;
+            border-radius: 10px;
+            padding: 9px 16px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .btn-neutral-action:hover {
+            background: #F3F4F6;
+            color: #111827;
+            border-color: #9CA3AF;
+        }
+
+        .chip-faixa {
+            border: 1px solid #D1D5DB;
+            background: #F9FAFB;
+            color: #374151;
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .chip-faixa.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        .dev-photo-slot {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #F3F4F6;
+            border: 1.5px dashed #CBD5E1;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #6B7280;
+            font-size: 0.75rem;
+            text-align: center;
+            padding: 6px;
+        }
+
+        .dev-photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .dashboard-shell {
+            display: flex;
+            min-height: calc(100vh - 56px);
+        }
+
+        .sidebar-desktop {
+            width: 240px;
+            background: #FFFFFF;
+            border-right: 1px solid var(--border-color);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .sidebar-nav-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 11px 14px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: #4B5563;
+            font-weight: 600;
+            font-size: 0.92rem;
+            margin-bottom: 4px;
+            text-align: left;
+        }
+
+        .sidebar-nav-btn:hover {
+            background: #F3F4F6;
+            color: #111827;
+        }
+
+        .sidebar-nav-btn.active {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .main-workspace {
+            flex: 1;
+            padding: 28px 34px;
+        }
+
+        .topbar-desktop {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .web-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+        }
+
+        .hero-balance-card {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .metric-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .icon-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .avatar-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #1E293B;
+            color: #FFFFFF;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .table-row-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #F3F4F6;
+        }
+
+        .table-row-item:last-child {
+            border-bottom: none;
+        }
+
+        .chart-column-track {
+            width: 54px;
+            height: 160px;
+            background: #F3F4F6;
+            border-radius: 10px;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .chart-column-fill {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .color-dot-pick {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .color-dot-pick.selected {
+            border-color: #111827;
+        }
+
+        .cat-chip-select {
+            border: 1px solid #D1D5DB;
+            background: #F9FAFB;
+            color: #374151;
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .bottom-purple-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background-color: var(--primary);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1030;
+        }
+
+        .bottom-nav-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.65);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.7rem;
+            flex: 1;
+        }
+
+        .bottom-nav-btn i {
+            font-size: 1.2rem;
+        }
+
+        .bottom-nav-btn.active {
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        @media (max-width: 991.98px) {
+            .split-banner {
+                display: none;
+            }
+
+            .sidebar-desktop {
+                display: none;
+            }
+
+            .main-workspace {
+                padding: 20px 16px 88px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="global-navbar-wrapper" class="hidden">
+        <div class="collapse collapse-purple-panel" id="navbarToggleExternalContent">
+            <div class="container-fluid p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <h5 class="text-white h5 mb-1">RikasMat Sistema de Financias</h5>
+                        <span class="text-white-50 small">Esse Sistema é perfeito para vocÊ</span>
+                    </div>
+
+                    <div id="navbar-links-public" class="d-flex flex-wrap gap-2">
+                        <button class="nav-collapse-link" onclick="goToScreen('welcome')">Início</button>
+                        <button class="nav-collapse-link" onclick="openAuth('login')">Entrar</button>
+                        <button class="nav-collapse-link" onclick="openAuth('register')">Criar a sua conta</button>
+                        <button class="nav-collapse-link" onclick="goToScreen('developers')"></button>
+                        <button class="nav-collapse-link" data-bs-toggle="modal" data-bs-target="#modalSuporte"> Entrar
+                            em Contato</button>
+                    </div>
+
+                    <div id="navbar-links-private" class="d-flex flex-wrap gap-2 hidden">
+                        <button class="nav-collapse-link" onclick="switchTab('Inicio')">Visão Geral</button>
+                        <button class="nav-collapse-link" onclick="switchTab('Receitas')">Receitas</button>
+                        <button class="nav-collapse-link" onclick="switchTab('Despesas')">Despesas</button>
+                        <button class="nav-collapse-link" onclick="switchTab('Categorias')">Categorias</button>
+                        <button class="nav-collapse-link" onclick="switchTab('Metas')">Metas</button>
+                        <button class="nav-collapse-link" onclick="switchTab('Relatorios')">Relatórios</button>
+                        <button class="nav-collapse-link" onclick="switchTab('Perfil')">Perfil</button>
+                        <button class="nav-collapse-link" onclick="goToScreen('developers')"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar navbar-dark navbar-purple">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarToggleExternalContent" aria-controls="navbarToggleExternalContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <a class="navbar-brand mb-0 d-flex align-items-center gap-2" href="#"
+                        onclick="handleBrandClick(); return false;">
+                        <div class="rikas-logo white">
+                            <div class="pyramid-icon" style="transform: scale(0.85);">
+                                <div class="tri-main"></div>
+                                <div class="tri-sub"></div>
+                            </div>
+                            <div>
+                                <span class="logo-rikas" style="font-size:1.15rem;">Rikas</span><span class="logo-mat"
+                                    style="font-size:1.15rem;">Mat</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <button class="btn btn-sm fw-semibold" style="background:#A7F3D0; color:#111827;" data-bs-toggle="modal"
+                    data-bs-target="#modalSuporte">
+                    Entrar em Contato
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <div id="screen-splash" class="center-screen" onclick="goToScreen('welcome')">
+        <div class="splash-title mb-2">Bem vindo Ao</div>
+        <div class="rikas-logo large">
+            <div class="pyramid-icon">
+                <div class="tri-main"></div>
+                <div class="tri-sub"></div>
+            </div>
+            <div>
+                <span class="logo-rikas">Rikas</span><span class="logo-mat">Mat</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-welcome" class="split-layout hidden">
+        <div class="split-banner">
+
+            <div class="rikas-logo white large mb-4">
+                <div class="pyramid-icon">
+                    <div class="tri-main"></div>
+                    <div class="tri-sub"></div>
+                </div>
+                <div>
+                    <span class="logo-rikas">Rikas</span><span class="logo-mat">Mat</span>
+                </div>
+            </div>
+
+            <div id="carouselExampleControls" class="carousel slide carousel-showcase" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="carousel-slide-box">
+                            <h4 class="fw-bold mb-2">Carteira Organizada</h4>
+                            <p class="small opacity-75 mb-0">
+                                Acompanhe seu saldo, entradas e saídas em tempo real com clareza total.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="carousel-slide-box">
+                            <h4 class="fw-bold mb-2">Metas que Saem do Papel</h4>
+                            <p class="small opacity-75 mb-0">
+                                Crie objetivos como Reserva de Emergência ou Upgrade no Setup e acompanhe seu progresso.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="carousel-slide-box">
+                            <h4 class="fw-bold mb-2">Relatórios por Categoria</h4>
+                            <p class="small opacity-75 mb-0">
+                                Visualize exatamente para onde vai cada real com gráficos simples e diretos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="split-content">
+            <div class="auth-web-card">
+                <div class="d-inline-block px-3 py-2 rounded-3 mb-3" style="background: var(--primary);">
+                    <div class="rikas-logo white">
+                        <div class="pyramid-icon" style="transform: scale(0.85);">
+                            <div class="tri-main"></div>
+                            <div class="tri-sub"></div>
+                        </div>
+                        <div>
+                            <span class="logo-rikas" style="font-size:1.15rem;">Rikas</span><span class="logo-mat"
+                                style="font-size:1.15rem;">Mat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="fw-bold mb-2" style="font-size: 1.65rem;">
+                    Você está a um passo de otimizar sua carteira
+                </h2>
+                <p class="text-secondary small mb-4">
+                    Crie sua conta gratuita ou entre para acessar seu painel financeiro na web.
+                </p>
+
+                <div class="d-grid gap-3">
+                    <button class="btn-primary-web d-flex align-items-center justify-content-center"
+                        onclick="openAuth('register')">
+                        Continuar com o e-mail
+                    </button>
+
+                    <button class="btn btn-outline-secondary fw-semibold py-2 rounded-3" onclick="openAuth('login')">
+                        Já possui uma conta? Entrar
+                    </button>
+                </div>
+
+                <p class="text-center text-secondary mt-4 mb-0" style="font-size: 0.75rem;">
+                    Ao continuar, você concorda com os termos de Uso e a Política de Privacidade
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-auth" class="split-layout hidden">
+        <div class="split-banner">
+
+            <div class="rikas-logo white large mb-4">
+                <div class="pyramid-icon">
+                    <div class="tri-main"></div>
+                    <div class="tri-sub"></div>
+                </div>
+                <div>
+                    <span class="logo-rikas">Rikas</span><span class="logo-mat">Mat</span>
+                </div>
+            </div>
+
+            <div id="carouselAuthControls" class="carousel slide carousel-showcase" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="carousel-slide-box">
+                            <h4 class="fw-bold mb-2">Acesso Rapido e Seguro</h4>
+                            <p class="small opacity-75 mb-0">
+                                Seus dados ficam organizados em um painel limpo para gerenciar seu dinheiro sem
+                                complicação.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="carousel-slide-box">
+                            <h4 class="fw-bold mb-2">Categorias Personalizadas</h4>
+                            <p class="small opacity-75 mb-0">
+                                Crie suas próprias categorias
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="carousel-slide-box">
+                            <h4 class="fw-bold mb-2">Modo Privacidade</h4>
+                            <p class="small opacity-75 mb-0">
+                                Ocultar saldo
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselAuthControls"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselAuthControls"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="split-content">
+            <div class="auth-web-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <button class="btn btn-sm btn-light border" onclick="goToScreen('welcome')">
+                        Voltar
+                    </button>
+
+                    <div class="btn-group btn-group-sm" role="group">
+                        <button type="button" id="tab-btn-register" class="btn btn-primary fw-semibold"
+                            onclick="setAuthMode('register')">Cadastro</button>
+                        <button type="button" id="tab-btn-login" class="btn btn-outline-primary fw-semibold"
+                            onclick="setAuthMode('login')">Entrar</button>
+                    </div>
+                </div>
+
+                <h3 id="auth-title" class="fw-bold mb-1">Crie sua conta</h3>
+                <p id="auth-subtitle" class="text-secondary small mb-4">
+                    Preencha seus dados para começar
+                </p>
+
+                <div class="row g-3">
+                    <div id="field-nome-group" class="col-12">
+                        <label class="form-label small fw-semibold mb-1">Nome completo</label>
+                        <div id="box-nome" class="web-input-box">
+                            <input type="text" id="input-nome" placeholder="Nome completo" oninput="maskName(this)">
+                        </div>
+                        <div id="err-nome" class="text-danger small mt-1"></div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small fw-semibold mb-1">E-mail</label>
+                        <div id="box-email" class="web-input-box">
+                            <input type="email" id="input-email" placeholder="E-mail">
+                        </div>
+                        <div id="err-email" class="text-danger small mt-1"></div>
+                    </div>
+
+                    <div id="field-celular-group" class="col-12">
+                        <label class="form-label small fw-semibold mb-1">Celular</label>
+                        <div id="box-celular" class="web-input-box">
+                            <span class="text-secondary fw-semibold small">+55</span>
+                            <div class="vr mx-2 my-2"></div>
+                            <input type="text" id="input-celular" placeholder="" maxlength="15"
+                                oninput="maskPhone(this)">
+                        </div>
+                        <div id="err-celular" class="text-danger small mt-1"></div>
+                    </div>
+
+                    <div id="col-senha" class="col-md-6">
+                        <label class="form-label small fw-semibold mb-1">Senha</label>
+                        <div id="box-senha" class="web-input-box">
+                            <input type="password" id="input-senha" placeholder="Senha">
+                            <button type="button" class="btn btn-link text-secondary p-0"
+                                onclick="togglePass('input-senha', this)">
+                                <i class="bi bi-eye-slash"></i>
+                            </button>
+                        </div>
+                        <div id="err-senha" class="text-danger small mt-1"></div>
+                    </div>
+
+                    <div id="field-confirmar-group" class="col-md-6">
+                        <label class="form-label small fw-semibold mb-1">Confirmar senha</label>
+                        <div id="box-confirmar" class="web-input-box">
+                            <input type="password" id="input-confirmar" placeholder="Confirmar senha">
+                            <button type="button" class="btn btn-link text-secondary p-0"
+                                onclick="togglePass('input-confirmar', this)">
+                                <i class="bi bi-eye-slash"></i>
+                            </button>
+                        </div>
+                        <div id="err-confirmar" class="text-danger small mt-1"></div>
+                    </div>
+                </div>
+
+                <button class="btn-primary-web w-100 mt-4" onclick="validateAuth()">
+                    <span id="auth-submit-text">Criar sua conta</span>
+                </button>
+
+                <div class="text-center mt-3 small">
+                    <span id="auth-switch-label" class="text-secondary">Você já tem uma conta ? </span>
+                    <a href="#" id="auth-switch-link" class="fw-bold text-decoration-none"
+                        style="color: var(--primary);" onclick="toggleAuthMode(); return false;">Entrar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-postLoginWelcome" class="center-screen hidden" onclick="goToScreen('income')">
+        <div class="splash-title mb-2">Bem vindo Ao</div>
+        <div class="rikas-logo large">
+            <div class="pyramid-icon">
+                <div class="tri-main"></div>
+                <div class="tri-sub"></div>
+            </div>
+            <div>
+                <span class="logo-rikas">Rikas</span><span class="logo-mat">Mat</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-income" class="split-layout hidden">
+        <div class="split-banner">
+            <div class="rikas-logo white large mb-4">
+                <div class="pyramid-icon">
+                    <div class="tri-main"></div>
+                    <div class="tri-sub"></div>
+                </div>
+                <div>
+                    <span class="logo-rikas">Rikas</span><span class="logo-mat">Mat</span>
+                </div>
+            </div>
+
+            <div class="carousel-showcase p-4 text-center">
+                <h4 class="fw-bold mb-2">Ponto de Partida</h4>
+                <p class="small opacity-75 mb-0">
+                    Defina sua renda mensal principal e renda extra para a gente prosseguir.
+                </p>
+            </div>
+        </div>
+
+        <div class="split-content">
+            <div class="auth-web-card">
+                <h3 class="fw-bold mb-1">Vamos ver a sua Renda? </h3>
+                <p class="text-secondary small mb-4">Escolha uma faixa sugerida ou informe o valor exato.</p>
+
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Até quanto você recebe ?</label>
+                    <div class="web-input-box">
+                        <input type="text" id="input-faixa-renda" class="fw-bold" placeholder="R$ 0,00"
+                            oninput="maskCurrencyInput(this); clearChipSelection()">
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-2" id="chips-faixa-container">
+                        <button type="button" class="chip-faixa" onclick="selectFaixaChip(this, 'R$ 1.500,00')">R$
+                            1.500,00</button>
+                        <button type="button" class="chip-faixa" onclick="selectFaixaChip(this, 'R$ 3.000,00')">R$
+                            3.000,00</button>
+                        <button type="button" class="chip-faixa" onclick="selectFaixaChip(this, 'R$ 5.000,00')">R$
+                            5.000,00</button>
+                        <button type="button" class="chip-faixa" onclick="selectFaixaChip(this, 'R$ 10.000,00')">R$
+                            10.000,00</button>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold">Quanto exatamente?</label>
+                    <div class="web-input-box">
+                        <input type="text" id="input-renda-exata" class="fw-bold" placeholder="R$ 0,00"
+                            oninput="maskCurrencyInput(this)">
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-3 border bg-light mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-semibold small">Algum outro meio?</span>
+                        <div class="d-flex gap-3">
+                            <div class="form-check mb-0">
+                                <input class="form-check-input" type="radio" name="outroMeioRadio" id="radioSim"
+                                    value="sim" onchange="toggleOutroMeio('sim')">
+                                <label class="form-check-label small fw-semibold" for="radioSim">Sim</label>
+                            </div>
+                            <div class="form-check mb-0">
+                                <input class="form-check-input" type="radio" name="outroMeioRadio" id="radioNao"
+                                    value="nao" onchange="toggleOutroMeio('nao')">
+                                <label class="form-check-label small fw-semibold" for="radioNao">Não</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <small id="label-outro-meio" class="text-secondary d-block mb-2">
+                        Selecione Sim ou Não
+                    </small>
+                    <input type="text" id="input-outro-meio" class="form-control fw-bold" placeholder="R$ 0,00" disabled
+                        oninput="maskCurrencyInput(this)">
+                </div>
+
+                <div id="err-renda" class="text-danger small text-center mb-2"></div>
+
+                <button class="btn-primary-web w-100" onclick="validateIncome()">Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-perfectGo" class="center-screen hidden" onclick="enterDashboard()">
+        <div class="splash-title mb-1">Perfeito vamos</div>
+        <div class="d-flex align-items-center justify-content-center gap-2">
+            <span class="splash-title">lá</span>
+            <div class="rikas-logo large">
+                <div class="pyramid-icon">
+                    <div class="tri-main"></div>
+                    <div class="tri-sub"></div>
+                </div>
+                <div>
+                    <span class="logo-rikas">Rikas</span><span class="logo-mat">Mat</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-developers" class="container py-5 hidden">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3 class="fw-bold mb-1">Desenvolvedores do RikasMat</h3>
+            </div>
+            <button class="btn btn-light border fw-semibold" onclick="">
+                Voltar
+            </button>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="web-card h-100">
+                    <h5 class="fw-bold mb-3">Matheus</h5>
+                    <div class="row g-2">
+                        <div class="col-4">
+                            <div class="dev-photo-slot">
+                                <span>Foto 1</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="dev-photo-slot">
+                                <span>Foto 2</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="dev-photo-slot">
+                                <span>Foto 3</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="dev-photo-slot">
+                                <span>Foto 4</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="dev-photo-slot">
+                                <span>Foto 5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="web-card h-100">
+                    <h5 class="fw-bold mb-3">Ricard</h5>
+                    <div class="row g-2">
+                        <div class="col-4">
+                            <div class="dev-photo-slot">
+                                <span>Foto 1</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="dev-photo-slot">
+                                <span>Foto 2</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="dev-photo-slot">
+                                <span>Foto 3</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="dev-photo-slot">
+                                <span>Foto 4</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="dev-photo-slot">
+                                <span>Foto 5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-home" class="dashboard-shell hidden">
+
+        <aside class="sidebar-desktop">
+            <div>
+                <div class="small text-uppercase text-secondary fw-bold px-2 mb-2" style="font-size:0.7rem;">Navegação
+                </div>
+                <button class="sidebar-nav-btn active" data-tab="Inicio" onclick="switchTab('Inicio')">
+                    Visão Geral
+                </button>
+                <button class="sidebar-nav-btn" data-tab="Receitas" onclick="switchTab('Receitas')">
+                    Receitas
+                </button>
+                <button class="sidebar-nav-btn" data-tab="Despesas" onclick="switchTab('Despesas')">
+                    Despesas
+                </button>
+                <button class="sidebar-nav-btn" data-tab="Categorias" onclick="switchTab('Categorias')">
+                    Categorias
+                </button>
+                <button class="sidebar-nav-btn" data-tab="Metas" onclick="switchTab('Metas')">
+                    Metas
+                </button>
+                <button class="sidebar-nav-btn" data-tab="Relatorios" onclick="switchTab('Relatorios')">
+                    Relatórios
+                </button>
+            </div>
+
+            <div class="border-top pt-3">
+                <button class="sidebar-nav-btn d-flex align-items-center gap-2" data-tab="Perfil"
+                    onclick="switchTab('Perfil')">
+                    <div class="avatar-box" style="width:32px; height:32px; font-size:0.85rem;" id="sidebar-avatar">U
+                    </div>
+                    <div class="text-truncate">
+                        <div class="fw-bold text-dark small text-truncate" id="sidebar-user-name">Usuário</div>
+                        <div class="text-secondary" style="font-size:0.7rem;">Ver perfil</div>
+                    </div>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-workspace">
+
+            <div class="topbar-desktop">
+                <div>
+                    <h4 class="fw-bold mb-0" id="home-greeting">Olá Usuário</h4>
+                    <small class="text-secondary">Sua Conta</small>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-light border btn-sm px-3 py-2 rounded-3" onclick="toggleSaldoVisivel()">
+                        <i class="bi bi-eye" id="icon-eye-saldo"></i>
+                    </button>
+                    <button class="btn-neutral-action btn-sm d-none d-sm-inline-block"
+                        onclick="abrirModalTransacao('receita')">
+                        + Nova receita
+                    </button>
+                    <button class="btn-neutral-action btn-sm d-none d-sm-inline-block"
+                        onclick="abrirModalTransacao('despesa')">
+                        + Nova despesa
+                    </button>
+                    <button class="avatar-box border-0 d-lg-none" id="mobile-header-avatar"
+                        onclick="switchTab('Perfil')">U</button>
+                </div>
+            </div>
+
+            <div id="tab-Inicio">
+                <div class="row g-3 mb-4">
+                    <div class="col-lg-5">
+                        <div class="hero-balance-card h-100 d-flex flex-column justify-content-between">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small opacity-75">Saldo atual disponivel</span>
+                                <span class="badge bg-white bg-opacity-25">Carteira Principal</span>
+                            </div>
+                            <h2 class="fw-bold my-3 display-6" id="display-saldo-atual">R$ 0,00</h2>
+                            <div class="small opacity-75">Atualizado em tempo real</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-3.5" style="flex: 1;">
+                        <div class="metric-card" style="cursor:pointer;" onclick="switchTab('Receitas')">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-secondary fw-semibold small">Total Receitas</span>
+                                <div class="icon-badge bg-light text-secondary border">
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </div>
+                            </div>
+                            <h4 class="fw-bold text-success mb-0" id="display-total-receitas">+R$ 0,00</h4>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-3.5" style="flex: 1;">
+                        <div class="metric-card" style="cursor:pointer;" onclick="switchTab('Despesas')">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-secondary fw-semibold small">Total Despesas</span>
+                                <div class="icon-badge bg-light text-secondary border">
+                                    <i class="bi bi-arrow-down-right"></i>
+                                </div>
+                            </div>
+                            <h4 class="fw-bold text-danger mb-0" id="display-total-despesas">-R$ 0,00</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-lg-7">
+                        <div class="web-card h-100" style="cursor:pointer;" onclick="switchTab('Relatorios')">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="fw-bold mb-0">Balanço do mês - (Entradas vs. Saídas)</h6>
+                                <span class="small fw-semibold" style="color:var(--primary);">Detalhes ›</span>
+                            </div>
+                            <div class="progress mb-2" style="height: 12px; border-radius: 8px;">
+                                <div id="mini-bar-receita" class="progress-bar bg-success" style="width: 100%"></div>
+                                <div id="mini-bar-despesa" class="progress-bar bg-danger" style="width: 0%"></div>
+                            </div>
+                            <div class="d-flex justify-content-between small text-secondary">
+                                <span>Entradas</span>
+                                <span>Saídas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="web-card h-100">
+                            <h6 class="fw-bold mb-3">Acesso rápido</h6>
+                            <div class="row g-2 text-center">
+                                <div class="col-3">
+                                    <button class="btn btn-light border w-100 py-2" onclick="switchTab('Receitas')">
+                                        <i class="bi bi-plus-circle text-secondary fs-5 d-block"></i>
+                                        <span style="font-size:0.75rem;" class="fw-semibold">Receita</span>
+                                    </button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="btn btn-light border w-100 py-2" onclick="switchTab('Despesas')">
+                                        <i class="bi bi-dash-circle text-secondary fs-5 d-block"></i>
+                                        <span style="font-size:0.75rem;" class="fw-semibold">Despesa</span>
+                                    </button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="btn btn-light border w-100 py-2" onclick="switchTab('Categorias')">
+                                        <i class="bi bi-grid text-secondary fs-5 d-block"></i>
+                                        <span style="font-size:0.75rem;" class="fw-semibold">Categorias</span>
+                                    </button>
+                                </div>
+                                <div class="col-3">
+                                    <button class="btn btn-light border w-100 py-2" onclick="switchTab('Metas')">
+                                        <i class="bi bi-bullseye text-secondary fs-5 d-block"></i>
+                                        <span style="font-size:0.75rem;" class="fw-semibold">Metas</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="web-card">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="fw-bold mb-0">Últimos lançamentos</h6>
+                        <a href="#" class="small fw-semibold text-decoration-none" style="color:var(--primary);"
+                            onclick="switchTab('Relatorios'); return false;">Ver histórico completo</a>
+                    </div>
+                    <div id="home-ultimos-lancamentos"></div>
+                </div>
+            </div>
+
+            <div id="tab-Receitas" class="hidden">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Receitas</h5>
+                    <button class="btn-neutral-action" onclick="abrirModalTransacao('receita')">
+                        Nova receita
+                    </button>
+                </div>
+
+                <div class="web-card mb-4">
+                    <span class="text-secondary small">Total de entradas</span>
+                    <h3 class="fw-bold text-success mt-1 mb-0" id="receitas-total-box">R$ 0,00</h3>
+                </div>
+
+                <div class="web-card">
+                    <h6 class="fw-bold text-secondary mb-2" id="receitas-count-title">Entradas (0)</h6>
+                    <div id="lista-receitas-container"></div>
+                </div>
+            </div>
+
+            <div id="tab-Despesas" class="hidden">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Despesas</h5>
+                    <button class="btn-neutral-action" onclick="abrirModalTransacao('despesa')">
+                        Nova despesa
+                    </button>
+                </div>
+
+                <div class="web-card mb-4">
+                    <span class="text-secondary small">Total de saídas</span>
+                    <h3 class="fw-bold text-danger mt-1 mb-0" id="despesas-total-box">R$ 0,00</h3>
+                </div>
+
+                <div class="web-card">
+                    <h6 class="fw-bold text-secondary mb-2" id="despesas-count-title">Saídas (0)</h6>
+                    <div id="lista-despesas-container"></div>
+                </div>
+            </div>
+
+            <div id="tab-Categorias" class="hidden">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Categorias</h5>
+                    <button class="btn-neutral-action" data-bs-toggle="modal" data-bs-target="#modalNovaCategoria">
+                        + Nova categoria
+                    </button>
+                </div>
+
+                <h6 class="fw-bold text-secondary mb-2">Despesas</h6>
+                <div class="row g-3 mb-4" id="grid-categorias-despesa"></div>
+
+                <h6 class="fw-bold text-secondary mb-2">Receitas</h6>
+                <div class="row g-3" id="grid-categorias-receita"></div>
+            </div>
+
+            <div id="tab-Metas" class="hidden">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Metas Financeiras</h5>
+                    <button class="btn-neutral-action" data-bs-toggle="modal" data-bs-target="#modalNovaMeta">
+                        Nova meta
+                    </button>
+                </div>
+
+                <div class="row g-3" id="lista-metas-container"></div>
+            </div>
+
+            <div id="tab-Relatorios" class="hidden">
+                <h5 class="fw-bold mb-3">Relatórios e Analises</h5>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-lg-6">
+                        <div class="web-card h-100">
+                            <h6 class="fw-bold mb-4">Entradas vs Saídas</h6>
+                            <div class="row text-center align-items-end">
+                                <div class="col-4">
+                                    <div class="small fw-bold text-success mb-2" id="chart-val-receita">R$ 0,00</div>
+                                    <div class="chart-column-track">
+                                        <div class="chart-column-fill bg-success" id="chart-bar-receita"
+                                            style="height: 10px;"></div>
+                                    </div>
+                                    <div class="small fw-semibold mt-2">Entradas</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="small fw-bold text-danger mb-2" id="chart-val-despesa">R$ 0,00</div>
+                                    <div class="chart-column-track">
+                                        <div class="chart-column-fill bg-danger" id="chart-bar-despesa"
+                                            style="height: 10px;"></div>
+                                    </div>
+                                    <div class="small fw-semibold mt-2">Saídas</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="small fw-bold mb-2" style="color:var(--primary);" id="chart-val-saldo">
+                                        R$ 0,00</div>
+                                    <div class="chart-column-track">
+                                        <div class="chart-column-fill" id="chart-bar-saldo"
+                                            style="height: 10px; background:var(--primary);"></div>
+                                    </div>
+                                    <div class="small fw-semibold mt-2">Saldo</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="web-card h-100" id="card-gastos-categoria">
+                            <h6 class="fw-bold mb-3">Gastos por categoria</h6>
+                            <div id="lista-gastos-categoria"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="web-card">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <h6 class="fw-bold mb-0">Extrato</h6>
+                        <div class="d-flex gap-2">
+                            <button class="chip-faixa active" id="filtro-todos"
+                                onclick="setFiltroRelatorio('todos')">Todos</button>
+                            <button class="chip-faixa" id="filtro-receita"
+                                onclick="setFiltroRelatorio('receita')">Entradas</button>
+                            <button class="chip-faixa" id="filtro-despesa"
+                                onclick="setFiltroRelatorio('despesa')">Saídas</button>
+                        </div>
+                    </div>
+                    <div id="lista-relatorio-movimentacoes"></div>
+                </div>
+            </div>
+
+            <div id="tab-Perfil" class="hidden">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Meu Perfil</h5>
+                    <button class="btn btn-sm btn-secondary rounded-pill px-3 fw-semibold" id="btn-editar-perfil"
+                        onclick="toggleEditarPerfil()">Editar dados</button>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-lg-4">
+                        <div class="web-card text-center h-100">
+                            <div class="position-relative d-inline-block mb-3" style="cursor:pointer;"
+                                onclick="document.getElementById('input-foto-file').click()">
+                                <div id="perfil-big-avatar"
+                                    class="rounded-circle d-flex align-items-center justify-content-center mx-auto"
+                                    style="width: 96px; height: 96px; background:#1E293B; color:#FFF; font-size:2.2rem; font-weight:700; overflow:hidden;">
+                                    U
+                                </div>
+                                <span
+                                    class="position-absolute bottom-0 end-0 rounded-circle d-flex align-items-center justify-content-center"
+                                    style="width:32px; height:32px; background:var(--primary); color:#FFF;">
+                                    <i class="bi bi-camera small"></i>
+                                </span>
+                            </div>
+                            <input type="file" id="input-foto-file" accept="image/*" class="hidden"
+                                onchange="carregarFotoPerfil(this)">
+
+                            <div>
+                                <button id="btn-remover-foto"
+                                    class="btn btn-link btn-sm text-danger text-decoration-none hidden"
+                                    onclick="removerFotoPerfil()">Remover foto</button>
+                            </div>
+
+                            <h5 class="fw-bold mb-0 mt-1" id="perfil-display-nome">Usuário</h5>
+                            <small class="text-secondary" id="perfil-display-email">usuario@email.com</small>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="web-card mb-3">
+                            <div class="py-2 border-bottom">
+                                <small class="text-secondary d-block">Nome completo</small>
+                                <span class="fw-semibold" id="perfil-val-nome">Não informado</span>
+                                <input type="text" id="perfil-edit-nome"
+                                    class="form-control form-control-sm mt-1 hidden" oninput="maskName(this)">
+                            </div>
+                            <div class="py-2 border-bottom">
+                                <small class="text-secondary d-block">E-mail</small>
+                                <span class="fw-semibold" id="perfil-val-email">Não informado</span>
+                                <input type="email" id="perfil-edit-email"
+                                    class="form-control form-control-sm mt-1 hidden">
+                            </div>
+                            <div class="py-2">
+                                <small class="text-secondary d-block">Celular</small>
+                                <span class="fw-semibold" id="perfil-val-celular">Não cadastrado</span>
+                                <input type="text" id="perfil-edit-celular"
+                                    class="form-control form-control-sm mt-1 hidden" maxlength="15"
+                                    oninput="maskPhone(this)">
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-light border fw-semibold flex-fill py-2"
+                                onclick="goToScreen('income')">
+                                Alterar renda mensal
+                            </button>
+                            <button class="btn fw-bold py-2 px-4" style="background:#FEE2E2; color:#DC2626;"
+                                onclick="sairDaConta()">
+                                Sair da conta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <nav class="bottom-purple-nav d-lg-none">
+            <button class="bottom-nav-btn active" data-tab="Inicio" onclick="switchTab('Inicio')">
+                <i class="bi bi-house-door"></i>
+                <span>Início</span>
+            </button>
+            <button class="bottom-nav-btn" data-tab="Receitas" onclick="switchTab('Receitas')">
+                <i class="bi bi-arrow-up-circle"></i>
+                <span>Receitas</span>
+            </button>
+            <button class="bottom-nav-btn" data-tab="Despesas" onclick="switchTab('Despesas')">
+                <i class="bi bi-arrow-down-circle"></i>
+                <span>Despesas</span>
+            </button>
+            <button class="bottom-nav-btn" data-tab="Relatorios" onclick="switchTab('Relatorios')">
+                <i class="bi bi-bar-chart"></i>
+                <span>Relatórios</span>
+            </button>
+            <button class="bottom-nav-btn" data-tab="Perfil" onclick="switchTab('Perfil')">
+                <i class="bi bi-person"></i>
+                <span>Perfil</span>
+            </button>
+        </nav>
+    </div>
+
+    <div class="modal fade" id="modalSuporte" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Suporte RikasMat</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <p class="mb-3">Entre em contato pelo e-mail: <strong>suporterikasmat67@gmail.com</strong></p>
+                    <button type="button" class="btn-neutral-action w-100" data-bs-dismiss="modal"
+                        onclick="">
+                 
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalTransacao" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 p-2">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="modal-transacao-titulo">Nova transação</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <input type="text" id="trans-titulo" class="form-control mb-3" placeholder="Descrição">
+                    <label class="small fw-semibold text-secondary mb-2">Categoria</label>
+                    <div id="trans-categorias-chips" class="d-flex flex-wrap gap-2 mb-3"></div>
+                    <input type="text" id="trans-valor" class="form-control mb-3" placeholder="R$ 0,00"
+                        oninput="maskCurrencyInput(this)">
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-light flex-fill fw-semibold"
+                            data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" id="btn-salvar-transacao" class="btn-neutral-action flex-fill"
+                            onclick="salvarTransacao()">Salvar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalNovaCategoria" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 p-2">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Nova categoria</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <input type="text" id="nova-cat-nome" class="form-control mb-3" placeholder="Nome da categoria">
+
+                    <label class="small fw-semibold text-secondary mb-1">Tipo</label>
+                    <div class="d-flex gap-2 mb-3">
+                        <button type="button" id="btn-cat-despesa" class="btn btn-outline-secondary flex-fill active"
+                            onclick="selecionarTipoCategoria('despesa')">Despesa</button>
+                        <button type="button" id="btn-cat-receita" class="btn btn-outline-secondary flex-fill"
+                            onclick="selecionarTipoCategoria('receita')">Receita</button>
+                    </div>
+
+                    <label class="small fw-semibold text-secondary mb-2">Cor</label>
+                    <div class="d-flex gap-2 mb-4" id="cat-cores-container">
+                        <div class="color-dot-pick selected" style="background:#5442D6;"
+                            onclick="selecionarCorCat(this, '#5442D6')"></div>
+                        <div class="color-dot-pick" style="background:#16A34A;"
+                            onclick="selecionarCorCat(this, '#16A34A')"></div>
+                        <div class="color-dot-pick" style="background:#DC2626;"
+                            onclick="selecionarCorCat(this, '#DC2626')"></div>
+                        <div class="color-dot-pick" style="background:#2563EB;"
+                            onclick="selecionarCorCat(this, '#2563EB')"></div>
+                        <div class="color-dot-pick" style="background:#D97706;"
+                            onclick="selecionarCorCat(this, '#D97706')"></div>
+                        <div class="color-dot-pick" style="background:#DB2777;"
+                            onclick="selecionarCorCat(this, '#DB2777')"></div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-light flex-fill fw-semibold"
+                            data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn-neutral-action flex-fill"
+                            onclick="salvarNovaCategoria()">Criar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalNovaMeta" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 p-2">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Nova meta</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <input type="text" id="nova-meta-titulo" class="form-control mb-3" placeholder="Nome da sua meta">
+                    <input type="text" id="nova-meta-objetivo" class="form-control mb-3"
+                        placeholder="Valor objetivo (R$ 0,00)" oninput="maskCurrencyInput(this)">
+                    <input type="text" id="nova-meta-inicial" class="form-control mb-3"
+                        placeholder="Valor inicial (opcional)" oninput="maskCurrencyInput(this)">
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-light flex-fill fw-semibold"
+                            data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn-neutral-action flex-fill"
+                            onclick="salvarNovaMeta()">Salvar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalAporteMeta" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 p-2">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="aporte-meta-titulo">Adicionar valor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <input type="text" id="aporte-meta-valor" class="form-control mb-3" placeholder="R$ 0,00"
+                        oninput="maskCurrencyInput(this)">
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-light flex-fill fw-semibold"
+                            data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn-neutral-action flex-fill"
+                            onclick="confirmarAporteMeta()">Confirmar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let state = {
+            currentScreen: 'splash',
+            previousScreen: 'welcome',
+            authMode: 'register',
+            nome: '',
+            email: '',
+            celular: '',
+            fotoPerfil: null,
+            saldoVisivel: true,
+            abaAtiva: 'Inicio',
+            filtroRelatorio: 'todos',
+            editandoPerfil: false,
+            tipoTransacaoAtual: 'despesa',
+            categoriaSelecionadaTrans: '',
+            novaCatTipo: 'despesa',
+            novaCatCor: '#5442D6',
+            metaSelecionadaId: null,
+            lancamentos: [],
+            categorias: [
+                {id: 'c1', nome: 'Salário / Renda', tipo: 'receita', cor: '#16A34A', personalizada: false},
+                {id: 'c2', nome: 'Renda Extra', tipo: 'receita', cor: '#059669', personalizada: false},
+                {id: 'c3', nome: 'Alimentação', tipo: 'despesa', cor: '#DC2626', personalizada: false},
+                {id: 'c4', nome: 'Transporte', tipo: 'despesa', cor: '#2563EB', personalizada: false},
+                {id: 'c5', nome: 'Lazer', tipo: 'despesa', cor: '#7C3AED', personalizada: false},
+                {id: 'c6', nome: 'Contas Fixas', tipo: 'despesa', cor: '#D97706', personalizada: false},
+            ],
+            metas: [
+                {id: 'm1', titulo: 'Reserva de Emergência', atual: 500, objetivo: 3000},
+                {id: 'm2', titulo: 'Upgrade Setup', atual: 350, objetivo: 2500},
+            ]
+        };
+
+        let autoTimer = null;
+
+        function formatarMoeda(valorTexto) {
+            const apenasNumeros = valorTexto.replace(/\D/g, '');
+            if (!apenasNumeros) return '';
+            const numero = parseInt(apenasNumeros, 10) / 100;
+            return numero.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+        }
+
+        function numeroParaMoeda(valorNumero) {
+            return Number(valorNumero || 0).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+        }
+
+        function moedaParaNumero(textoMoeda) {
+            if (!textoMoeda) return 0;
+            const limpo = textoMoeda.replace(/[^\d,]/g, '').replace(',', '.');
+            return parseFloat(limpo) || 0;
+        }
+
+        function obterDataHoje() {
+            const hoje = new Date();
+            return `${String(hoje.getDate()).padStart(2, '0')}/${String(hoje.getMonth() + 1).padStart(2, '0')}`;
+        }
+
+        function maskCurrencyInput(input) {
+            input.value = formatarMoeda(input.value);
+        }
+
+        function maskName(input) {
+            input.value = input.value.replace(/[0-9]/g, '');
+        }
+
+        function maskPhone(input) {
+            const nums = input.value.replace(/\D/g, '').slice(0, 11);
+            if (nums.length > 7) {
+                input.value = `(${nums.slice(0, 2)}) ${nums.slice(2, 7)}-${nums.slice(7)}`;
+            } else if (nums.length > 2) {
+                input.value = `(${nums.slice(0, 2)}) ${nums.slice(2)}`;
+            } else {
+                input.value = nums;
+            }
+        }
+
+        function goToScreen(screenName) {
+            clearTimeout(autoTimer);
+            if (screenName === 'developers' && state.currentScreen !== 'developers') {
+                state.previousScreen = state.currentScreen;
+            }
+            state.currentScreen = screenName;
+
+            ['splash', 'welcome', 'auth', 'postLoginWelcome', 'income', 'perfectGo', 'home', 'developers'].forEach(s => {
+                document.getElementById(`screen-${s}`).classList.add('hidden');
+            });
+            document.getElementById(`screen-${screenName}`).classList.remove('hidden');
+
+            const isTransition = ['splash', 'postLoginWelcome', 'perfectGo'].includes(screenName);
+            document.getElementById('global-navbar-wrapper').classList.toggle('hidden', isTransition);
+
+            const isLogged = screenName === 'home';
+            document.getElementById('navbar-links-public').classList.toggle('hidden', isLogged);
+            document.getElementById('navbar-links-private').classList.toggle('hidden', !isLogged);
+
+            if (screenName === 'splash') {
+                autoTimer = setTimeout(() => goToScreen('welcome'), 2200);
+            } else if (screenName === 'postLoginWelcome') {
+                autoTimer = setTimeout(() => goToScreen('income'), 2200);
+            } else if (screenName === 'perfectGo') {
+                autoTimer = setTimeout(() => enterDashboard(), 2200);
+            }
+        }
+
+        function abrirDesenvolvedores() {
+            goToScreen('developers');
+        }
+
+        function voltarDeDesenvolvedores() {
+            goToScreen(state.previousScreen || 'welcome');
+        }
+
+        function handleBrandClick() {
+            if (state.currentScreen === 'home') {
+                switchTab('Inicio');
+            } else {
+                goToScreen('welcome');
+            }
+        }
+
+        function openAuth(mode) {
+            setAuthMode(mode);
+            goToScreen('auth');
+        }
+
+        function setAuthMode(mode) {
+            state.authMode = mode;
+            clearAuthErrors();
+            updateAuthUI();
+        }
+
+        function toggleAuthMode() {
+            setAuthMode(state.authMode === 'register' ? 'login' : 'register');
+        }
+
+        function updateAuthUI() {
+            const isReg = state.authMode === 'register';
+            document.getElementById('auth-title').textContent = isReg ? 'Crie sua conta' : 'Acesse sua conta';
+            document.getElementById('auth-subtitle').textContent = isReg
+                ? 'Preencha seus dados para começar a otimizar sua carteira'
+                : 'Digite seu e-mail e senha cadastrados';
+
+            document.getElementById('tab-btn-register').className = isReg ? 'btn btn-primary fw-semibold' : 'btn btn-outline-primary fw-semibold';
+            document.getElementById('tab-btn-login').className = !isReg ? 'btn btn-primary fw-semibold' : 'btn btn-outline-primary fw-semibold';
+
+            document.getElementById('field-nome-group').classList.toggle('hidden', !isReg);
+            document.getElementById('field-celular-group').classList.toggle('hidden', !isReg);
+            document.getElementById('field-confirmar-group').classList.toggle('hidden', !isReg);
+            document.getElementById('col-senha').className = isReg ? 'col-md-6' : 'col-12';
+
+            document.getElementById('auth-submit-text').textContent = isReg ? 'Criar sua conta' : 'Entrar';
+            document.getElementById('auth-switch-label').textContent = isReg
+                ? 'Você já possui uma conta? '
+                : 'Ainda não tem conta? ';
+            document.getElementById('auth-switch-link').textContent = isReg ? 'Entrar' : 'Criar conta';
+        }
+
+        function togglePass(inputId, btn) {
+            const inp = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                icon.className = 'bi bi-eye';
+            } else {
+                inp.type = 'password';
+                icon.className = 'bi bi-eye-slash';
+            }
+        }
+
+        function clearAuthErrors() {
+            ['nome', 'email', 'celular', 'senha', 'confirmar'].forEach(f => {
+                document.getElementById(`err-${f}`).textContent = '';
+                document.getElementById(`box-${f}`).classList.remove('is-invalid');
+            });
+        }
+
+        function validateAuth() {
+            clearAuthErrors();
+            let valid = true;
+            const nome = document.getElementById('input-nome').value.trim();
+            const email = document.getElementById('input-email').value.trim();
+            const celular = document.getElementById('input-celular').value;
+            const senha = document.getElementById('input-senha').value;
+            const confirmar = document.getElementById('input-confirmar').value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (state.authMode === 'register') {
+                if (nome.length < 3) {
+                    document.getElementById('err-nome').textContent = 'Digite seu nome completo (apenas letras).';
+                    document.getElementById('box-nome').classList.add('is-invalid');
+                    valid = false;
+                }
+                if (celular.replace(/\D/g, '').length !== 11) {
+                    document.getElementById('err-celular').textContent = 'Digite o DDD + 9 números do celular (11 dígitos).';
+                    document.getElementById('box-celular').classList.add('is-invalid');
+                    valid = false;
+                }
+            }
+
+            if (!emailRegex.test(email)) {
+                document.getElementById('err-email').textContent = 'Digite um e-mail válido (ex: nome@email.com).';
+                document.getElementById('box-email').classList.add('is-invalid');
+                valid = false;
+            }
+
+            if (senha.length < 6) {
+                document.getElementById('err-senha').textContent = 'A senha deve ter pelo menos 6 caracteres.';
+                document.getElementById('box-senha').classList.add('is-invalid');
+                valid = false;
+            }
+
+            if (state.authMode === 'register' && senha !== confirmar) {
+                document.getElementById('err-confirmar').textContent = 'As senhas não coincidem.';
+                document.getElementById('box-confirmar').classList.add('is-invalid');
+                valid = false;
+            }
+
+            if (valid) {
+                state.email = email;
+                state.celular = celular;
+                if (nome) {
+                    state.nome = nome;
+                } else if (!state.nome) {
+                    const prefix = email.split('@')[0];
+                    state.nome = prefix.charAt(0).toUpperCase() + prefix.slice(1);
+                }
+                goToScreen('postLoginWelcome');
+            }
+        }
+
+        function selectFaixaChip(btn, valor) {
+            clearChipSelection();
+            btn.classList.add('active');
+            document.getElementById('input-faixa-renda').value = valor;
+            document.getElementById('err-renda').textContent = '';
+        }
+
+        function clearChipSelection() {
+            document.querySelectorAll('#chips-faixa-container .chip-faixa').forEach(b => b.classList.remove('active'));
+        }
+
+        function toggleOutroMeio(opcao) {
+            const inp = document.getElementById('input-outro-meio');
+            const lbl = document.getElementById('label-outro-meio');
+            document.getElementById('err-renda').textContent = '';
+            if (opcao === 'sim') {
+                inp.disabled = false;
+                lbl.textContent = 'Se sim, qual valor?';
+            } else {
+                inp.disabled = true;
+                inp.value = '';
+                lbl.textContent = 'Nenhum outro meio selecionado';
+            }
+        }
+
+        function validateIncome() {
+            const faixa = document.getElementById('input-faixa-renda').value;
+            const exata = document.getElementById('input-renda-exata').value;
+            const radioSel = document.querySelector('input[name="outroMeioRadio"]:checked');
+            const valorOutro = document.getElementById('input-outro-meio').value;
+            const errEl = document.getElementById('err-renda');
+
+            if (!faixa && !exata) {
+                errEl.textContent = 'Informe pelo menos sua faixa de renda ou o valor exato.';
+                return;
+            }
+            if (!radioSel) {
+                errEl.textContent = 'Selecione "Sim" ou "Não" em Algum outro meio.';
+                return;
+            }
+            if (radioSel.value === 'sim' && !valorOutro) {
+                errEl.textContent = 'Digite o valor do outro meio de renda.';
+                return;
+            }
+
+            const rendaPrincipal = exata ? moedaParaNumero(exata) : moedaParaNumero(faixa);
+            const rendaExtra = radioSel.value === 'sim' ? moedaParaNumero(valorOutro) : 0;
+
+            state.lancamentos = [
+                {
+                    id: '1',
+                    titulo: 'Renda Principal',
+                    categoria: 'Salário / Renda',
+                    valor: rendaPrincipal,
+                    tipo: 'receita',
+                    data: obterDataHoje()
+                }
+            ];
+
+            if (rendaExtra > 0) {
+                state.lancamentos.push({
+                    id: '2',
+                    titulo: 'Renda Extra',
+                    categoria: 'Renda Extra',
+                    valor: rendaExtra,
+                    tipo: 'receita',
+                    data: obterDataHoje()
+                });
+            }
+
+            errEl.textContent = '';
+            goToScreen('perfectGo');
+        }
+
+        function enterDashboard() {
+            goToScreen('home');
+            switchTab('Inicio');
+        }
+
+        function switchTab(tabName) {
+            state.abaAtiva = tabName;
+            state.editandoPerfil = false;
+
+            ['Inicio', 'Receitas', 'Despesas', 'Categorias', 'Metas', 'Relatorios', 'Perfil'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('[data-tab]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+            });
+
+            renderAll();
+        }
+
+        function toggleSaldoVisivel() {
+            state.saldoVisivel = !state.saldoVisivel;
+            document.getElementById('icon-eye-saldo').className = state.saldoVisivel ? 'bi bi-eye' : 'bi bi-eye-slash';
+            renderAll();
+        }
+
+        function renderAll() {
+            const receitas = state.lancamentos.filter(l => l.tipo === 'receita');
+            const despesas = state.lancamentos.filter(l => l.tipo === 'despesa');
+            const totalRec = receitas.reduce((acc, i) => acc + i.valor, 0);
+            const totalDesp = despesas.reduce((acc, i) => acc + i.valor, 0);
+            const saldo = totalRec - totalDesp;
+            const primeiroNome = state.nome.trim() ? state.nome.trim().split(' ')[0] : 'Usuário';
+            const inicial = primeiroNome.charAt(0).toUpperCase();
+
+            document.getElementById('home-greeting').textContent = `Olá, ${primeiroNome}`;
+            document.getElementById('sidebar-user-name').textContent = state.nome || 'Usuário';
+
+            const sidebarAv = document.getElementById('sidebar-avatar');
+            const mobAv = document.getElementById('mobile-header-avatar');
+            const perfilAv = document.getElementById('perfil-big-avatar');
+
+            if (state.fotoPerfil) {
+                sidebarAv.innerHTML = `<img src="${state.fotoPerfil}" alt="Foto">`;
+                mobAv.innerHTML = `<img src="${state.fotoPerfil}" alt="Foto">`;
+                perfilAv.innerHTML = `<img src="${state.fotoPerfil}" alt="Foto">`;
+                document.getElementById('btn-remover-foto').classList.remove('hidden');
+            } else {
+                sidebarAv.textContent = inicial;
+                mobAv.textContent = inicial;
+                perfilAv.textContent = inicial;
+                document.getElementById('btn-remover-foto').classList.add('hidden');
+            }
+
+            document.getElementById('display-saldo-atual').textContent = state.saldoVisivel ? numeroParaMoeda(saldo) : 'R$ ••••••';
+            document.getElementById('display-total-receitas').textContent = state.saldoVisivel ? `+${numeroParaMoeda(totalRec)}` : '••••';
+            document.getElementById('display-total-despesas').textContent = state.saldoVisivel ? `-${numeroParaMoeda(totalDesp)}` : '••••';
+
+            const somaTotal = totalRec + totalDesp;
+            const percRec = somaTotal > 0 ? (totalRec / somaTotal) * 100 : 100;
+            const percDesp = somaTotal > 0 ? (totalDesp / somaTotal) * 100 : 0;
+            document.getElementById('mini-bar-receita').style.width = `${percRec}%`;
+            document.getElementById('mini-bar-despesa').style.width = `${percDesp}%`;
+
+            const ultimosEl = document.getElementById('home-ultimos-lancamentos');
+            ultimosEl.innerHTML = state.lancamentos.length === 0
+                ? '<p class="text-center text-secondary small py-3 mb-0">Nenhum lançamento ainda.</p>'
+                : state.lancamentos.slice(0, 5).map(item => renderTransactionRow(item, false)).join('');
+
+            document.getElementById('receitas-total-box').textContent = state.saldoVisivel ? numeroParaMoeda(totalRec) : 'R$ ••••••';
+            document.getElementById('receitas-count-title').textContent = `Entradas (${receitas.length})`;
+            document.getElementById('lista-receitas-container').innerHTML = receitas.length === 0
+                ? '<p class="text-center text-secondary small py-3 mb-0">Nenhuma receita cadastrada.</p>'
+                : receitas.map(item => renderTransactionRow(item, true)).join('');
+
+            document.getElementById('despesas-total-box').textContent = state.saldoVisivel ? numeroParaMoeda(totalDesp) : 'R$ ••••••';
+            document.getElementById('despesas-count-title').textContent = `Saídas (${despesas.length})`;
+            document.getElementById('lista-despesas-container').innerHTML = despesas.length === 0
+                ? '<p class="text-center text-secondary small py-3 mb-0">Nenhuma despesa cadastrada.</p>'
+                : despesas.map(item => renderTransactionRow(item, true)).join('');
+
+            renderCategorias(receitas, despesas);
+            renderMetas();
+            renderRelatorios(totalRec, totalDesp, saldo, despesas);
+            renderPerfil();
+        }
+
+        function renderTransactionRow(item, allowDelete) {
+            const isRec = item.tipo === 'receita';
+            const valText = state.saldoVisivel
+                ? `${isRec ? '+' : '-'}${numeroParaMoeda(item.valor)}`
+                : '••••';
+            return `
+        <div class="table-row-item">
+          <div>
+            <div class="fw-semibold small">${item.titulo}</div>
+            <div class="text-secondary" style="font-size:0.75rem;">${item.categoria} • ${item.data || 'Hoje'}</div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="fw-bold small ${isRec ? 'text-success' : 'text-danger'}">${valText}</span>
+            ${allowDelete ? `<button class="btn btn-link text-secondary p-0" onclick="excluirLancamento('${item.id}')"><i class="bi bi-trash"></i></button>` : ''}
+          </div>
+        </div>
+      `;
+        }
+
+        function renderCategorias(receitas, despesas) {
+            document.getElementById('grid-categorias-despesa').innerHTML = state.categorias
+                .filter(c => c.tipo === 'despesa')
+                .map(cat => {
+                    const total = despesas.filter(d => d.categoria === cat.nome).reduce((a, b) => a + b.valor, 0);
+                    return `
+            <div class="col-6 col-md-4">
+              <div class="web-card p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="rounded-circle d-inline-block" style="width:12px; height:12px; background:${cat.cor};"></span>
+                  ${cat.personalizada ? `<button class="btn btn-link text-secondary p-0" onclick="excluirCategoria('${cat.id}')"><i class="bi bi-trash small"></i></button>` : ''}
+                </div>
+                <div class="fw-semibold small">${cat.nome}</div>
+                <div class="fw-bold small text-danger mt-1">${state.saldoVisivel ? numeroParaMoeda(total) : '••••'}</div>
+              </div>
+            </div>
+          `;
+                }).join('');
+
+            document.getElementById('grid-categorias-receita').innerHTML = state.categorias
+                .filter(c => c.tipo === 'receita')
+                .map(cat => {
+                    const total = receitas.filter(r => r.categoria === cat.nome).reduce((a, b) => a + b.valor, 0);
+                    return `
+            <div class="col-6 col-md-4">
+              <div class="web-card p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="rounded-circle d-inline-block" style="width:12px; height:12px; background:${cat.cor};"></span>
+                  ${cat.personalizada ? `<button class="btn btn-link text-secondary p-0" onclick="excluirCategoria('${cat.id}')"><i class="bi bi-trash small"></i></button>` : ''}
+                </div>
+                <div class="fw-semibold small">${cat.nome}</div>
+                <div class="fw-bold small text-success mt-1">${state.saldoVisivel ? numeroParaMoeda(total) : '••••'}</div>
+              </div>
+            </div>
+          `;
+                }).join('');
+        }
+
+        function renderMetas() {
+            document.getElementById('lista-metas-container').innerHTML = state.metas.map(meta => {
+                const prog = Math.min(Math.round((meta.atual / meta.objetivo) * 100), 100);
+                const subText = state.saldoVisivel
+                    ? `${numeroParaMoeda(meta.atual)} de ${numeroParaMoeda(meta.objetivo)}`
+                    : '•••• de ••••';
+                return `
+          <div class="col-md-6">
+            <div class="web-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                  <div class="fw-bold">${meta.titulo}</div>
+                  <small class="text-secondary">${subText}</small>
+                </div>
+                <span class="fw-bold" style="color:var(--primary);">${prog}%</span>
+              </div>
+              <div class="progress mb-3" style="height:8px;">
+                <div class="progress-bar" style="width:${prog}%; background:var(--primary);"></div>
+              </div>
+              <button class="btn btn-light border w-100 fw-semibold small" onclick="abrirModalAporte('${meta.id}')">
+                + Adicionar valor
+              </button>
+            </div>
+          </div>
+        `;
+            }).join('');
+        }
+
+        function renderRelatorios(totalRec, totalDesp, saldo, despesas) {
+            const maxVal = Math.max(totalRec, totalDesp, 1);
+            document.getElementById('chart-val-receita').textContent = state.saldoVisivel ? numeroParaMoeda(totalRec) : '••••';
+            document.getElementById('chart-val-despesa').textContent = state.saldoVisivel ? numeroParaMoeda(totalDesp) : '••••';
+            document.getElementById('chart-val-saldo').textContent = state.saldoVisivel ? numeroParaMoeda(saldo) : '••••';
+
+            document.getElementById('chart-bar-receita').style.height = `${Math.max((totalRec / maxVal) * 155, 8)}px`;
+            document.getElementById('chart-bar-despesa').style.height = `${Math.max((totalDesp / maxVal) * 155, 8)}px`;
+            document.getElementById('chart-bar-saldo').style.height = `${Math.max((Math.max(saldo, 0) / maxVal) * 155, 8)}px`;
+
+            const gastosCat = state.categorias
+                .filter(c => c.tipo === 'despesa')
+                .map(cat => ({
+                    ...cat,
+                    total: despesas.filter(d => d.categoria === cat.nome).reduce((a, b) => a + b.valor, 0)
+                }))
+                .filter(i => i.total > 0);
+
+            const listaGastosEl = document.getElementById('lista-gastos-categoria');
+            if (gastosCat.length > 0) {
+                listaGastosEl.innerHTML = gastosCat.map(item => {
+                    const perc = totalDesp > 0 ? Math.round((item.total / totalDesp) * 100) : 0;
+                    return `
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="fw-semibold">${item.nome} (${perc}%)</span>
+                <span class="fw-bold text-danger">${state.saldoVisivel ? numeroParaMoeda(item.total) : '••••'}</span>
+              </div>
+              <div class="progress" style="height:8px;">
+                <div class="progress-bar" style="width:${perc}%; background:${item.cor};"></div>
+              </div>
+            </div>
+          `;
+                }).join('');
+            } else {
+                listaGastosEl.innerHTML = '<p class="text-secondary small mb-0">Nenhuma despesa registrada por categoria ainda.</p>';
+            }
+
+            const filtrados = state.lancamentos.filter(i =>
+                state.filtroRelatorio === 'todos' ? true : i.tipo === state.filtroRelatorio
+            );
+            document.getElementById('lista-relatorio-movimentacoes').innerHTML = filtrados.length === 0
+                ? '<p class="text-center text-secondary small py-3 mb-0">Nenhuma movimentação encontrada.</p>'
+                : filtrados.map(item => renderTransactionRow(item, false)).join('');
+        }
+
+        function setFiltroRelatorio(filtro) {
+            state.filtroRelatorio = filtro;
+            ['todos', 'receita', 'despesa'].forEach(f => {
+                document.getElementById(`filtro-${f}`).classList.toggle('active', f === filtro);
+            });
+            renderAll();
+        }
+
+        function renderPerfil() {
+            document.getElementById('perfil-display-nome').textContent = state.nome || 'Usuário';
+            document.getElementById('perfil-display-email').textContent = state.email || 'usuario@email.com';
+
+            document.getElementById('perfil-val-nome').textContent = state.nome || 'Não informado';
+            document.getElementById('perfil-val-email').textContent = state.email || 'Não informado';
+            document.getElementById('perfil-val-celular').textContent = state.celular ? `+55 ${state.celular}` : 'Não cadastrado';
+
+            const isEdit = state.editandoPerfil;
+            const btnEdit = document.getElementById('btn-editar-perfil');
+            btnEdit.textContent = isEdit ? 'Salvar alterações' : 'Editar dados';
+            btnEdit.className = isEdit
+                ? 'btn btn-sm btn-success rounded-pill px-3 fw-semibold'
+                : 'btn btn-sm btn-secondary rounded-pill px-3 fw-semibold';
+
+            ['nome', 'email', 'celular'].forEach(campo => {
+                document.getElementById(`perfil-val-${campo}`).classList.toggle('hidden', isEdit);
+                document.getElementById(`perfil-edit-${campo}`).classList.toggle('hidden', !isEdit);
+            });
+        }
+
+        function abrirModalTransacao(tipo) {
+            state.tipoTransacaoAtual = tipo;
+            const catsTipo = state.categorias.filter(c => c.tipo === tipo);
+            state.categoriaSelecionadaTrans = catsTipo.length > 0 ? catsTipo[0].nome : '';
+
+            document.getElementById('modal-transacao-titulo').textContent = tipo === 'receita' ? 'Nova receita' : 'Nova despesa';
+            document.getElementById('trans-titulo').value = '';
+            document.getElementById('trans-valor').value = '';
+
+            renderChipsCategoriaModal();
+            new bootstrap.Modal(document.getElementById('modalTransacao')).show();
+        }
+
+        function renderChipsCategoriaModal() {
+            const cats = state.categorias.filter(c => c.tipo === state.tipoTransacaoAtual);
+            document.getElementById('trans-categorias-chips').innerHTML = cats.map(cat => {
+                const sel = state.categoriaSelecionadaTrans === cat.nome;
+                const style = sel ? `background:${cat.cor}; color:#FFF; border-color:${cat.cor}; font-weight:700;` : '';
+                return `<span class="cat-chip-select" style="${style}" onclick="selecionarCatTransacao('${cat.nome}')">${cat.nome}</span>`;
+            }).join('');
+        }
+
+        function selecionarCatTransacao(nomeCat) {
+            state.categoriaSelecionadaTrans = nomeCat;
+            renderChipsCategoriaModal();
+        }
+
+        function salvarTransacao() {
+            const titulo = document.getElementById('trans-titulo').value.trim();
+            const valor = moedaParaNumero(document.getElementById('trans-valor').value);
+            if (!titulo || valor <= 0) {
+                alert('Preencha a descrição e o valor.');
+                return;
+            }
+
+            state.lancamentos.unshift({
+                id: String(Date.now()),
+                titulo,
+                categoria: state.categoriaSelecionadaTrans || (state.tipoTransacaoAtual === 'receita' ? 'Salário / Renda' : 'Alimentação'),
+                valor,
+                tipo: state.tipoTransacaoAtual,
+                data: obterDataHoje()
+            });
+
+            bootstrap.Modal.getInstance(document.getElementById('modalTransacao')).hide();
+            renderAll();
+        }
+
+        function excluirLancamento(id) {
+            if (confirm('Remover este lançamento?')) {
+                state.lancamentos = state.lancamentos.filter(item => item.id !== id);
+                renderAll();
+            }
+        }
+
+        function selecionarTipoCategoria(tipo) {
+            state.novaCatTipo = tipo;
+            document.getElementById('btn-cat-despesa').classList.toggle('active', tipo === 'despesa');
+            document.getElementById('btn-cat-receita').classList.toggle('active', tipo === 'receita');
+        }
+
+        function selecionarCorCat(el, cor) {
+            state.novaCatCor = cor;
+            document.querySelectorAll('#cat-cores-container .color-dot-pick').forEach(d => d.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function salvarNovaCategoria() {
+            const nome = document.getElementById('nova-cat-nome').value.trim();
+            if (!nome) return alert('Digite o nome da categoria.');
+            if (state.categorias.some(c => c.nome.toLowerCase() === nome.toLowerCase())) {
+                return alert('Essa categoria já existe.');
+            }
+
+            state.categorias.push({
+                id: String(Date.now()),
+                nome,
+                tipo: state.novaCatTipo,
+                cor: state.novaCatCor,
+                personalizada: true
+            });
+
+            document.getElementById('nova-cat-nome').value = '';
+            bootstrap.Modal.getInstance(document.getElementById('modalNovaCategoria')).hide();
+            renderAll();
+        }
+
+        function excluirCategoria(id) {
+            const cat = state.categorias.find(c => c.id === id);
+            if (cat && confirm(`Deseja excluir "${cat.nome}"?`)) {
+                state.categorias = state.categorias.filter(c => c.id !== id);
+                renderAll();
+            }
+        }
+
+        function salvarNovaMeta() {
+            const titulo = document.getElementById('nova-meta-titulo').value.trim();
+            const objetivo = moedaParaNumero(document.getElementById('nova-meta-objetivo').value);
+            const inicial = moedaParaNumero(document.getElementById('nova-meta-inicial').value);
+
+            if (!titulo || objetivo <= 0) return alert('Informe o nome e o valor objetivo.');
+
+            state.metas.push({
+                id: String(Date.now()),
+                titulo,
+                atual: inicial,
+                objetivo
+            });
+
+            document.getElementById('nova-meta-titulo').value = '';
+            document.getElementById('nova-meta-objetivo').value = '';
+            document.getElementById('nova-meta-inicial').value = '';
+            bootstrap.Modal.getInstance(document.getElementById('modalNovaMeta')).hide();
+            renderAll();
+        }
+
+        function abrirModalAporte(metaId) {
+            const meta = state.metas.find(m => m.id === metaId);
+            if (!meta) return;
+            state.metaSelecionadaId = metaId;
+            document.getElementById('aporte-meta-titulo').textContent = meta.titulo;
+            document.getElementById('aporte-meta-valor').value = '';
+            new bootstrap.Modal(document.getElementById('modalAporteMeta')).show();
+        }
+
+        function confirmarAporteMeta() {
+            const valor = moedaParaNumero(document.getElementById('aporte-meta-valor').value);
+            const meta = state.metas.find(m => m.id === state.metaSelecionadaId);
+            if (valor <= 0 || !meta) return alert('Digite um valor válido.');
+
+            meta.atual += valor;
+            state.lancamentos.unshift({
+                id: String(Date.now()),
+                titulo: `Meta: ${meta.titulo}`,
+                categoria: 'Metas',
+                valor,
+                tipo: 'despesa',
+                data: obterDataHoje()
+            });
+
+            bootstrap.Modal.getInstance(document.getElementById('modalAporteMeta')).hide();
+            renderAll();
+        }
+
+        function toggleEditarPerfil() {
+            if (!state.editandoPerfil) {
+                document.getElementById('perfil-edit-nome').value = state.nome;
+                document.getElementById('perfil-edit-email').value = state.email;
+                document.getElementById('perfil-edit-celular').value = state.celular;
+                state.editandoPerfil = true;
+                renderPerfil();
+            } else {
+                const novoNome = document.getElementById('perfil-edit-nome').value.trim();
+                const novoEmail = document.getElementById('perfil-edit-email').value.trim();
+                const novoCel = document.getElementById('perfil-edit-celular').value;
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (novoNome.length < 3) return alert('Digite um nome válido.');
+                if (!emailRegex.test(novoEmail)) return alert('Digite um e-mail válido.');
+                const telNums = novoCel.replace(/\D/g, '');
+                if (telNums.length > 0 && telNums.length !== 11) return alert('Celular inválido.');
+
+                state.nome = novoNome;
+                state.email = novoEmail;
+                state.celular = novoCel;
+                state.editandoPerfil = false;
+                renderAll();
+            }
+        }
+
+        function carregarFotoPerfil(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    state.fotoPerfil = e.target.result;
+                    renderAll();
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function removerFotoPerfil() {
+            state.fotoPerfil = null;
+            renderAll();
+        }
+
+        function sairDaConta() {
+            if (confirm('Você quer sair da conta?')) {
+                state.editandoPerfil = false;
+                goToScreen('welcome');
+            }
+        }
+
+        goToScreen('splash');
+    </script>
+</body>
+
+</html>
